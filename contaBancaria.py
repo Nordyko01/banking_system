@@ -19,23 +19,32 @@ class movimentacoesConta(ContaBancaria):
         super().__init__( *args, **kw)
 
     def depositar(self):
-        deposito = float(input("Digite o valor a ser depositado: "))
-        if deposito > 0:
-            self.saldo += deposito
-            self._registrar_extrato("Depósito", deposito)
-            print("Depósito realizado com sucesso")
-        else:
-            print("Valor inválido")
-            return
+        try:
+            deposito = float(input("Digite o valor a ser depositado: "))
+            if deposito > 0:
+                self.saldo += deposito
+                self._registrar_extrato("Depósito", deposito)
+                print("Depósito realizado com sucesso")
+            else:
+                print("Valor inválido")
+                return
+        except:
+            print("O seu depósito não pode ser realizado.")
 
     def sacar(self):
-        sacar = float(input("Digite o valor a ser sacado: "))
-        if self.saldo >= sacar:
-            self.saldo -= sacar
-            self._registrar_extrato("Saque", sacar)
-            print("Saque realizado com sucesso")
-        else:
-            print("Saldo insuficiente")
+        try:
+            sacar = float(input("Digite o valor a ser sacado: "))
+            if self.saldo >= sacar:
+                self.saldo -= sacar
+                self._registrar_extrato("Saque", sacar)
+                print("Saque realizado com sucesso")
+            else:
+                print("Saldo insuficiente")
+        except:
+            print("O seu depósito não pode ser realizado.")
+
+
+
     def exibir_extrato(self):
         print(f"\n--- Extrato Bancário: {self.titular} ---")
         if not self.extrato:
